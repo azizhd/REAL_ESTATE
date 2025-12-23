@@ -1,0 +1,67 @@
+.form-container {
+  display: flex;
+  justify-content: center; /* This will center the form card horizontally */
+  padding-top: 50px;
+  width: 100%;
+}
+
+.form-card {
+  background-color: #ffffff;
+  padding: 2rem 2.5rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+}
+
+.form-card h2 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #1f2937;
+  font-size: 1.75rem;
+}
+
+.form-card .form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-card input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-card input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.form-card button {
+  width: 100%;
+  padding: 12px 15px;
+  background-color: #6366f1; /* Same as Navbar */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.2s;
+}
+
+.form-card button:hover {
+  background-color: #4f46e5;
+}
+
+.form-error {
+  color: #ef4444; /* Same as logout button */
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
