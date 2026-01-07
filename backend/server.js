@@ -7,6 +7,8 @@ const houseRoutes = require('./routes/houseRoute');
 const bookingRoutes = require('./routes/bookingRoute');
 const reviewRoutes = require('./routes/reviewRoute');
 const paymentRoutes = require('./routes/paymentRoute');
+const userRoutes = require('./routes/userRoutes');
+
 
 
 dotenv.config();
@@ -23,6 +25,7 @@ app.use('/api/property',houseRoutes);
 app.use('/api/booking',bookingRoutes);
 app.use('/api/review', reviewRoutes);
 app.use('/api/payment', paymentRoutes);
+app.use('/api/user', userRoutes);
 
 
 

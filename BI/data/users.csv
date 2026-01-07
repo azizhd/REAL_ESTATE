@@ -1,0 +1,7 @@
+user_id,username,email,role,favorites,created_at
+693de31647d28fdb9f699222,admin,admin@test.com,admin,[],2025-12-13 22:05:10.275
+693efe270d2af20ca53944b7,aziz,aziz@gmail.com,admin,[],2025-12-14 18:12:55.582
+6948394e8307eaeb0d829245,aziz,mohamedaziz.haddaji@polytechnicien.tn,user,"[""69499f0dc3356ab6e98c6136"", ""6949a992c3356ab6e98c61ae""]",2025-12-21 18:15:42.311
+6949b0eac3356ab6e98c628e,ezzedine,ezz@gmail.com,user,[],2025-12-22 20:58:18.705
+694c15e9b1c93071e076fb56,amine,amine@gmail.com,user,[],2025-12-24 16:33:45.923
+694df230b1c93071e076fc92,roma,roma@gmail.com,user,"[""694892678307eaeb0d829356"", ""69499f0dc3356ab6e98c6136"", ""6949a992c3356ab6e98c61ae""]",2025-12-26 02:25:52.260

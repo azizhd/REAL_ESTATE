@@ -16,15 +16,20 @@ const Navbar = () => {
       <h2 style={styles.logo}>🏠 RealEstate</h2>
 
       <div style={styles.links}>
+        {/* Always show Home */}
+        <Link to="/" style={styles.link}>Home</Link>
+
+        {/* Favorites visible only when logged in */}
+        {token && <Link to="/favorites" style={styles.link}>Favorites</Link>}
+
+        {/* Auth buttons */}
         {!token ? (
           <>
             <Link to="/login" style={styles.link}>Login</Link>
             <Link to="/register" style={styles.link}>Register</Link>
           </>
         ) : (
-          <button onClick={handleLogout} style={styles.logout}>
-            Logout
-          </button>
+          <button onClick={handleLogout} style={styles.logout}>Logout</button>
         )}
       </div>
     </nav>
@@ -44,9 +49,7 @@ const styles = {
     alignItems: "center",
     padding: "0 30px",
   },
-  logo: {
-    margin: 0,
-  },
+  logo: { margin: 0 },
   links: {
     display: "flex",
     gap: "20px",

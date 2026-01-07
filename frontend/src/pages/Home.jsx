@@ -7,6 +7,11 @@ import {
   updateProperty,
   searchProperties
 } from "../services/PropertyService";
+import {
+  getFavorites,
+  addFavorite,
+  removeFavorite
+} from "../services/UserService";
 import CreatePropertyForm from "../components/CreatePropertyform";
 import UpdatePropertyForm from "../components/UpdatePropertyform";
 import ReviewList from "../components/ReviewList";
@@ -14,6 +19,7 @@ import PaymentModal from "../components/PaymentModal";
 
 const Home = () => {
   const [properties, setProperties] = useState([]);
+  const [favorites, setFavorites] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState({ title: "", location: "" });
@@ -38,15 +44,26 @@ const Home = () => {
     }
   }, []);
 
+  const fetchFavoritesList = useCallback(async () => {
+    if (!token) return;
+    try {
+      const data = await getFavorites(token);
+      setFavorites(data.map(fav => fav._id));
+    } catch (err) {
+      console.error("Failed to fetch favorites", err);
+    }
+  }, [token]);
+
   useEffect(() => {
     if (token) {
       try {
         const payload = JSON.parse(atob(token.split(".")[1]));
         setRole(payload.role);
       } catch {}
+      fetchFavoritesList();
     }
     fetchProperties();
-  }, [token, fetchProperties]);
+  }, [token, fetchProperties, fetchFavoritesList]);
 
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this property?")) return;
@@ -81,6 +98,21 @@ const Home = () => {
     } catch (err) {
       console.error(err);
       alert("Failed to update property status.");
+    }
+  };
+
+  const toggleFavorite = async (propertyId) => {
+    try {
+      if (favorites.includes(propertyId)) {
+        await removeFavorite(propertyId, token);
+        setFavorites(prev => prev.filter(id => id !== propertyId));
+      } else {
+        await addFavorite(propertyId, token);
+        setFavorites(prev => [...prev, propertyId]);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Failed to update favorites");
     }
   };
 
@@ -163,13 +195,24 @@ const Home = () => {
                       </button>
                     </>
                   ) : (
-                    <button
-                      style={styles.actionBtn}
-                      onClick={() => setPaymentProperty(property)}
-                      disabled={property.status !== "available"}
-                    >
-                      Buy
-                    </button>
+                    <>
+                      <button
+                        style={{
+                          ...styles.actionBtn,
+                          backgroundColor: favorites.includes(property._id) ? '#ef4444' : '#6366f1'
+                        }}
+                        onClick={() => toggleFavorite(property._id)}
+                      >
+                        {favorites.includes(property._id) ? 'Remove from Favorites' : 'Add to Favorites'}
+                      </button>
+                      <button
+                        style={styles.actionBtn}
+                        onClick={() => setPaymentProperty(property)}
+                        disabled={property.status !== "available"}
+                      >
+                        Buy
+                      </button>
+                    </>
                   )}
                 </div>
 
@@ -213,7 +256,7 @@ const Home = () => {
 const styles = {
   page: {
     minHeight: "100vh",
-    backgroundColor: "#111827", // dark background
+    backgroundColor: "#111827",
     color: "#d1d5db",
     padding: "30px 15px",
   },
@@ -225,18 +268,7 @@ const styles = {
   },
   header: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "30px", flexWrap: "wrap" },
   title: { color: "white", fontSize: "2rem" },
-  subtitle: {
-    color: "#3b82f6", // glowing blue
-    fontSize: "1.2rem", 
-    fontWeight: "500",
-    marginTop: "5px",
-    animation: "glow 2s ease-in-out infinite alternate",
-  },
-  "@keyframes glow": {
-    "0%": { textShadow: "0 0 5px #3b82f6" },
-    "50%": { textShadow: "0 0 15px #22c55e" },
-    "100%": { textShadow: "0 0 5px #3b82f6" },
-  },
+  subtitle: { color: "#3b82f6", fontSize: "1.2rem", fontWeight: "500", marginTop: "5px" },
   searchInput: { flex: 1, padding: "8px", borderRadius: "5px", border: "1px solid #4b5563", backgroundColor: "#374151", color: "white" },
   searchBtn: { backgroundColor: "#6366f1", color: "white", border: "none", padding: "8px 12px", borderRadius: "5px", cursor: "pointer" },
   grid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "25px" },
@@ -247,17 +279,12 @@ const styles = {
   meta: { display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "15px" },
   price: { color: "white", fontSize: "1.2rem", fontWeight: "bold" },
   status: { color: "white", fontSize: "0.75rem", padding: "4px 10px", borderRadius: "999px" },
-  actions: { display: "flex", gap: "10px", marginTop: "15px" },
-  reviewContainer: {
-    maxHeight: "120px",
-    overflowY: "auto",
-    marginTop: "15px",
-    paddingRight: "5px",
-  },
+  actions: { display: "flex", gap: "10px", marginTop: "15px", flexWrap: "wrap" },
+  reviewContainer: { maxHeight: "120px", overflowY: "auto", marginTop: "15px", paddingRight: "5px" },
   createBtn: { backgroundColor: "#10b981", color: "white", border: "none", padding: "10px 16px", borderRadius: "6px", cursor: "pointer" },
   updateBtn: { backgroundColor: "#f59e0b", color: "white", border: "none", padding: "8px 12px", borderRadius: "6px", cursor: "pointer" },
   deleteBtn: { backgroundColor: "#ef4444", color: "white", border: "none", padding: "8px 12px", borderRadius: "6px", cursor: "pointer" },
-  actionBtn: { backgroundColor: "#6366f1", color: "white", border: "none", padding: "8px 12px", borderRadius: "6px", flex: 1 },
+  actionBtn: { backgroundColor: "#6366f1", color: "white", border: "none", padding: "8px 12px", borderRadius: "6px", flex: 1, cursor: "pointer" },
 };
 
 export default Home;
